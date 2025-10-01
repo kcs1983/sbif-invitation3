@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>SBIF 초청장 (Imgur 외부 이미지 · 반응형 맵)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { --base-w: 1041; --base-h: 8186; }
+    body { margin:0; background:#f7f7f7; display:flex; justify-content:center; padding:24px; }
+    .wrap { background:#fff; box-shadow:0 6px 24px rgba(0,0,0,.08); max-width: 1041px; }
+    img { display:block; width:100%; height:auto; border:0; }
+    area { cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img id="poster"
+         src="https://i.imgur.com/Ay89dVr.jpeg"
+         alt="제7회 Sustainable Business Innovation Forum 초청장"
+         usemap="#posterMap"
+         onerror="this.onerror=null;this.src='https://i.imgur.com/aNofOvu.png';">
+    <map name="posterMap">
+      <area id="regArea" alt="사전등록 바로가기"
+            shape="rect"
+            coords="392,6130,648,6201"
+            href="https://forms.gle/WBnXRsZ3DrGrgLak9"
+            target="_blank">
+    </map>
+  </div>
+
+  <script>
+    // Base (design) metrics provided by user
+    const BASE_W = 1041, BASE_H = 8186;
+    const BASE_COORDS = [392,6130,648,6201];
+
+    const img = document.getElementById('poster');
+    const area = document.getElementById('regArea');
+
+    function scaleCoords() {
+      const rect = img.getBoundingClientRect();
+      const scaleX = rect.width / BASE_W;
+      const scaleY = rect.height / BASE_H;
+      const scaled = [
+        Math.round(BASE_COORDS[0] * scaleX),
+        Math.round(BASE_COORDS[1] * scaleY),
+        Math.round(BASE_COORDS[2] * scaleX),
+        Math.round(BASE_COORDS[3] * scaleY),
+      ];
+      area.coords = scaled.join(',');
+    }
+
+    // Update on load and on resize
+    function ready(fn){ document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn); }
+    ready(() => {
+      if (img.complete) scaleCoords();
+      else img.addEventListener('load', scaleCoords);
+      window.addEventListener('resize', scaleCoords);
+    });
+  </script>
+</body>
+</html>
